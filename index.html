@@ -3,22 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text to Speech and Speech to Text</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="description" content="Convert text to speech and speech to text in your browser. Works offline and nothing is uploaded.">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
+    <title>Voice Tools</title>
 </head>
 <body>
-    <div class="container">
-        <div class="text-to-speech">
-            <h2>Text to Speech</h2>
-            <textarea id="textInput" placeholder="Enter text here..."></textarea>
-            <button onclick="textToSpeech()">Speak</button>
-        </div>
-        <div class="speech-to-text">
-            <h2>Speech to Text</h2>
-            <button onclick="startSpeechRecognition()">Start Listening</button>
-            <p id="outputText"></p>
-        </div>
-    </div>
+    <main class="container">
+        <header>
+            <h1>Voice Tools</h1>
+            <p class="privacy">Everything runs in your browser. Nothing is uploaded or stored.</p>
+        </header>
+
+        <p id="unsupported" class="notice" hidden></p>
+
+        <section class="card" aria-labelledby="tts-title">
+            <h2 id="tts-title">Text to speech</h2>
+            <label for="textInput">Text to read aloud</label>
+            <textarea id="textInput" maxlength="5000" placeholder="Type or paste text here"></textarea>
+            <p class="counter"><span id="charCount">0</span> / 5000</p>
+
+            <div class="grid">
+                <div>
+                    <label for="voiceSelect">Voice</label>
+                    <select id="voiceSelect"></select>
+                </div>
+                <div>
+                    <label for="rate">Speed <output id="rateOut">1.0</output></label>
+                    <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+                </div>
+                <div>
+                    <label for="pitch">Pitch <output id="pitchOut">1.0</output></label>
+                    <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="speakBtn" type="button">Speak</button>
+                <button id="pauseBtn" type="button" class="secondary">Pause</button>
+                <button id="stopBtn" type="button" class="secondary">Stop</button>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="stt-title">
+            <h2 id="stt-title">Speech to text</h2>
+            <label for="langSelect">Language</label>
+            <select id="langSelect">
+                <option value="en-US">English (US)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="hi-IN">Hindi</option>
+                <option value="mr-IN">Marathi</option>
+                <option value="en-GB">English (UK)</option>
+                <option value="es-ES">Spanish</option>
+                <option value="fr-FR">French</option>
+                <option value="de-DE">German</option>
+            </select>
+
+            <div class="actions">
+                <button id="listenBtn" type="button">Start listening</button>
+            </div>
+            <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+
+            <label for="outputText">Transcript</label>
+            <textarea id="outputText" readonly placeholder="Your words will appear here"></textarea>
+
+            <div class="actions">
+                <button id="copyBtn" type="button" class="secondary">Copy</button>
+                <button id="downloadBtn" type="button" class="secondary">Download .txt</button>
+                <button id="clearBtn" type="button" class="secondary">Clear</button>
+            </div>
+        </section>
+    </main>
     <script src="script.js"></script>
 </body>
 </html>
